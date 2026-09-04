@@ -13,7 +13,7 @@ app = FastAPI(title="Sistem ERP Kantor API")
 # Buka gerbang biar Frontend bisa ngambil data
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Mengizinkan semua alamat web untuk narik data
+    allow_origins=["hzea-erp.vercel.app"],  # Mengizinkan semua alamat web untuk narik data
     allow_credentials=True,
     allow_methods=["*"],  # Mengizinkan fitur GET, POST, PUT, DELETE
     allow_headers=["*"],
