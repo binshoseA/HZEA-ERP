@@ -25,6 +25,17 @@ def _normalize_database_url(raw_url: str) -> str:
     url = raw_url.strip()
     if url.startswith("postgres://"):
         url = "postgresql://" + url[len("postgres://") :]
+
+    # Strip accidental [ ] brackets around password from Supabase placeholder
+    if "://" in url and "@" in url:
+        prefix, rest = url.split("://", 1)
+        creds, host_part = rest.rsplit("@", 1)
+        if ":" in creds:
+            user, pwd = creds.split(":", 1)
+            if pwd.startswith("[") and pwd.endswith("]"):
+                pwd = pwd[1:-1]
+                url = f"{prefix}://{user}:{pwd}@{host_part}"
+
     if "supabase" in url and "sslmode=" not in url:
         separator = "&" if "?" in url else "?"
         url = f"{url}{separator}sslmode=require"
@@ -34,12 +45,19 @@ def _normalize_database_url(raw_url: str) -> str:
 _load_env_file()
 
 
+def _default_sqlite_url() -> str:
+    if os.getenv("VERCEL"):
+        return "sqlite:////tmp/erp_kantor.db"
+    return "sqlite:///./erp_kantor.db"
+
+
 class Settings:
     APP_NAME: str = "ERPsystems API"
     VERSION: str = "2.0.0"
     IS_VERCEL: bool = bool(os.getenv("VERCEL"))
+    HAS_DATABASE_URL_ENV: bool = bool(os.getenv("DATABASE_URL", "").strip())
     DATABASE_URL: str = _normalize_database_url(
-        os.getenv("DATABASE_URL", "sqlite:///./erp_kantor.db")
+        os.getenv("DATABASE_URL") or _default_sqlite_url()
     )
     SECRET_KEY: str = os.getenv(
         "SECRET_KEY", "erpsystems-dev-secret-change-in-production"
