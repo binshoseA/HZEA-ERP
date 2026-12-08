@@ -1,4 +1,6 @@
 import PageTransition from './PageTransition';
+import { isDummySession } from '../services/api';
+import { mockApi } from '../services/mockBackend';
 import { TIER_LABELS } from '../utils/erpConfig';
 import { IconShield } from './Icons';
 
@@ -30,10 +32,21 @@ export default function SettingsPage({
   setCompactMode,
   user,
   allowedNavItems,
+  addToast,
 }) {
   const surface = darkMode
     ? 'bg-slate-900 border-slate-800'
     : 'bg-white border-slate-200 shadow-soft';
+
+  const handleResetDummy = () => {
+    mockApi.resetDummyDb();
+    if (addToast) {
+      addToast({
+        title: 'Data dummy direset',
+        description: 'Daftar karyawan dan laporan telah dikembalikan ke data awal.',
+      });
+    }
+  };
 
   return (
     <PageTransition>
@@ -109,6 +122,25 @@ export default function SettingsPage({
             ))}
           </div>
         </div>
+
+        {isDummySession() && (
+          <div className={`p-6 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${surface}`}>
+            <div>
+              <p className={`font-bold text-sm ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+                Reset Data Dummy
+              </p>
+              <p className={`text-xs mt-1 ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
+                Mengembalikan data dummy karyawan dan laporan staff ke kondisi awal.
+              </p>
+            </div>
+            <button
+              onClick={handleResetDummy}
+              className="px-4 py-2 rounded-xl text-xs font-bold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition self-start sm:self-auto"
+            >
+              Reset Data Dummy
+            </button>
+          </div>
+        )}
       </div>
     </PageTransition>
   );

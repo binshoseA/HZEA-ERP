@@ -199,6 +199,7 @@ export default function App() {
                     setCompactMode={setCompactMode}
                     user={user}
                     allowedNavItems={allowedNavItems}
+                    addToast={addToast}
                   />
                 }
               />
