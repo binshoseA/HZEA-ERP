@@ -1,0 +1,25 @@
+# Environment & Secrets (JANGAN di-commit ke Git)
+.env
+.env.*
+!.env.example
+
+# Python Virtual Environments & Cache
+env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local SQLite Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node & Frontend Build
+node_modules/
+dist/
+dist-ssr/
+
+# OS & Logs
+.DS_Store
+*.log
