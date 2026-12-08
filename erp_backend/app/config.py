@@ -37,6 +37,7 @@ _load_env_file()
 class Settings:
     APP_NAME: str = "ERPsystems API"
     VERSION: str = "2.0.0"
+    IS_VERCEL: bool = bool(os.getenv("VERCEL"))
     DATABASE_URL: str = _normalize_database_url(
         os.getenv("DATABASE_URL", "sqlite:///./erp_kantor.db")
     )
@@ -52,6 +53,9 @@ class Settings:
         ).split(",")
         if origin.strip()
     ]
+    CORS_ORIGIN_REGEX: str = os.getenv(
+        "CORS_ORIGIN_REGEX", r"https://.*\.vercel\.app"
+    )
 
     @property
     def is_sqlite(self) -> bool:
